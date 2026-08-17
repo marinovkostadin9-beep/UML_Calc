@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Транспортен Калкулатор (Германия - България)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .calculator-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .header-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .header-row img {
+            height: 48px;
+            width: auto;
+            flex-shrink: 0;
+        }
+        h2 {
+            color: #1e3c72;
+            margin: 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        .pallet-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 10px;
+        }
+        .pallet-row > div {
+            flex: 1;
+            min-width: 90px;
+        }
+        .pallet-row label {
+            font-size: 11px;
+            margin-bottom: 4px;
+            color: #555;
+        }
+        .btn-remove {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+        .btn-remove:hover {
+            background: #c53030;
+        }
+        .btn-add {
+            background: #2b6cb0;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .btn-add:hover {
+            background: #2c5282;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .result-box {
+            margin-top: 25px;
+            background: #ebf8ff;
+            border-left: 5px solid #3182ce;
+            padding: 20px;
+            border-radius: 6px;
+        }
+        .result-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2b6cb0;
+        }
+        .result-details {
+            font-size: 14px;
+            color: #4a5568;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <div class="header-row">
+        <img src="data:image/jpeg;base64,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" alt="Unimasters лого">
+        <h2>Калкулатор за навло (Германия ↔ България) / Нова тарифа</h2>
+    </div>
+
+    <div class="form-group">
+        <label for="direction">Посока на транспорта:</label>
+        <select id="direction" onchange="calculatePrice()">
+            <option value="import">Внос: Германия → София (склад ЮМЛ)</option>
+            <option value="export">Износ: София (склад ЮМЛ) → Германия</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Палети в пратката (въведете размери в cm):</label>
+        <div id="pallets-container"></div>
+        <button type="button" class="btn-add" onclick="addPalletRow()">+ Добави друг палет</button>
+    </div>
+
+    <div class="form-group">
+        <label>Допълнителни услуги & Условия:</label>
+        <label class="checkbox-group">
+            <input type="checkbox" id="adr" onchange="calculatePrice()">
+            <span>Опасен товар (ADR) (+10%, мин. 20 EUR)</span>
+        </label>
+        <label class="checkbox-group">
+            <input type="checkbox" id="phoneNotice" onchange="calculatePrice()">
+            <span>Предварително известяване/авизиране по телефон (+5 EUR)</span>
+        </label>
+    </div>
+
+    <div class="result-box">
+        <div>Крайна цена:</div>
+        <div class="result-price" id="totalPrice">0 EUR</div>
+        <div class="result-details" id="priceDetails">Въведете палети за изчисление</div>
+    </div>
+</div>
+
+<script>
+// ПЪЛНА МАТРИЦА ЗА ВНОС DE -> BG (Европалети)
+const importEuroTariff = [
+    { min: 1, max: 150, p: { 1: {"0.5": 120.05, "0.75": 146.0, "1": 175.2} } },
+    { min: 151, max: 200, p: { 1: {"0.5": 126.54, "0.75": 151.41, "1": 178.45} } },
+    { min: 201, max: 300, p: { 1: {"0.5": 142.76, "0.75": 167.63, "1": 194.67}, 2: {"0.5": 204.4, "0.75": 255.23, "1": 314.72} } },
+    { min: 301, max: 400, p: { 1: {"0.5": 151.41, "0.75": 177.37, "1": 203.32}, 2: {"0.5": 213.06, "0.75": 263.89, "1": 316.88} } },
+    { min: 401, max: 500, p: { 1: {"0.5": 158.98, "0.75": 184.94, "1": 211.97}, 2: {"0.5": 220.63, "0.75": 272.54, "1": 324.45}, 3: {"0.5": 280.11, "0.75": 360.14, "1": 446.66} } },
+    { min: 501, max: 600, p: { 1: {"0.5": 168.71, "0.75": 193.59, "1": 220.63}, 2: {"0.5": 230.36, "0.75": 281.19, "1": 334.18}, 3: {"0.5": 288.76, "0.75": 368.79, "1": 447.74}, 4: {"0.5": 349.32, "0.75": 454.23, "1": 574.28} } },
+    { min: 601, max: 700, p: { 1: {"0.5": 176.28, "0.75": 202.24, "1": 228.2}, 2: {"0.5": 237.93, "0.75": 288.76, "1": 341.75}, 3: {"0.5": 290.92, "0.75": 377.44, "1": 448.82}, 4: {"0.5": 357.98, "0.75": 461.8, "1": 579.68} } },
+    { min: 701, max: 800, p: { 1: {"0.5": 184.94, "0.75": 210.89, "1": 236.85}, 2: {"0.5": 246.58, "0.75": 297.41, "1": 350.41}, 3: {"0.5": 307.15, "0.75": 385.01, "1": 465.05}, 4: {"0.5": 366.63, "0.75": 470.45, "1": 585.09}, 5: {"0.5": 425.03, "0.75": 553.73, "1": 702.98} } },
+    { min: 801, max: 900, p: { 1: {"0.5": 195.75, "0.75": 221.71, "1": 246.58}, 2: {"0.5": 258.48, "0.75": 311.47, "1": 361.22}, 3: {"0.5": 321.21, "0.75": 399.07, "1": 476.94}, 4: {"0.5": 383.93, "0.75": 488.84, "1": 603.48}, 5: {"0.5": 447.74, "0.75": 578.6, "1": 713.79} } },
+    { min: 901, max: 1000, p: { 1: {"0.5": 207.65, "0.75": 233.6, "1": 258.48}, 2: {"0.5": 270.38, "0.75": 323.37, "1": 373.12}, 3: {"0.5": 332.02, "0.75": 410.97, "1": 487.76}, 4: {"0.5": 395.83, "0.75": 500.73, "1": 608.88}, 5: {"0.5": 458.56, "0.75": 590.5, "1": 719.2} } },
+    { min: 1001, max: 1100, p: { 1: {"0.5": 216.3, "0.75": 242.26, "1": 267.13}, 2: {"0.5": 279.03, "0.75": 332.02, "1": 381.77}, 3: {"0.5": 333.1, "0.75": 419.62, "1": 496.41}, 4: {"0.5": 404.48, "0.75": 509.39, "1": 612.13}, 5: {"0.5": 467.21, "0.75": 598.07, "1": 726.77} } },
+    { min: 1101, max: 1200, p: { 1: {"0.5": 224.95, "0.75": 250.91, "1": 275.78}, 2: {"0.5": 289.84, "0.75": 343.92, "1": 390.42}, 3: {"0.5": 335.26, "0.75": 427.19, "1": 503.98}, 4: {"0.5": 412.05, "0.75": 518.04, "1": 617.54}, 5: {"0.5": 475.86, "0.75": 606.72, "1": 727.85} } },
+    { min: 1201, max: 1300, p: { 1: {"0.5": 230.36, "0.75": 256.32, "1": 281.19}, 2: {"0.5": 295.25, "0.75": 349.32, "1": 394.75}, 3: {"0.5": 340.67, "0.75": 433.68, "1": 507.22}, 4: {"0.5": 417.46, "0.75": 523.45, "1": 622.94}, 5: {"0.5": 481.27, "0.75": 613.21, "1": 410.97} } },
+    { min: 1301, max: 1400, p: { 2: {"0.5": 299.58, "0.75": 353.65, "1": 397.99}, 3: {"0.5": 353.65, "0.75": 439.09, "1": 509.39}, 4: {"0.5": 422.87, "0.75": 525.61, "1": 624.03}, 5: {"0.5": 487.76, "0.75": 617.54, "1": 740.83} } },
+    { min: 1401, max: 1500, p: { 2: {"0.5": 303.9, "0.75": 357.98, "1": 402.32}, 3: {"0.5": 357.98, "0.75": 442.33, "1": 513.71}, 4: {"0.5": 427.19, "0.75": 529.93, "1": 629.43}, 5: {"0.5": 494.25, "0.75": 622.94, "1": 744.07} } },
+    { min: 1501, max: 2000, p: { 2: {"0.5": 332.02, "0.75": 383.93, "1": 433.68}, 3: {"0.5": 420.7, "0.75": 472.62, "1": 540.75}, 4: {"0.5": 456.39, "0.75": 561.3, "1": 665.12}, 5: {"0.5": 520.2, "0.75": 651.06, "1": 780.84} } },
+    { min: 2001, max: 3000, p: { 2: {"0.5": 386.1, "0.75": 439.09, "1": 488.84}, 3: {"0.5": 448.82, "0.75": 526.69, "1": 576.44}, 4: {"0.5": 511.55, "0.75": 616.46, "1": 692.16}, 5: {"0.5": 574.28, "0.75": 706.22, "1": 888.99} } },
+    { min: 3001, max: 4000, p: { 3: {"0.5": 531.02, "0.75": 581.85, "1": 658.63}, 4: {"0.5": 566.71, "0.75": 671.61, "1": 775.44}, 5: {"0.5": 629.43, "0.75": 761.38, "1": 923.6} } },
+    { min: 4001, max: 5000, p: { 4: {"0.5": 629.43, "0.75": 734.34, "1": 837.08}, 5: {"0.5": 692.16, "0.75": 824.1, "1": 952.8} } }
+];
+
+// ПЪЛНА МАТРИЦА ЗА ИЗНОС BG -> DE (Европалети)
+const exportEuroTariff = [
+    { min: 1, max: 150, p: { 1: {"0.5": 98.42, "0.75": 121.13, "1": 143.84} } },
+    { min: 151, max: 200, p: { 1: {"0.5": 104.91, "0.75": 127.62, "1": 147.08} } },
+    { min: 201, max: 300, p: { 1: {"0.5": 121.13, "0.75": 142.76, "1": 156.82}, 2: {"0.5": 169.8, "0.75": 214.14, "1": 262.8} } },
+    { min: 301, max: 400, p: { 1: {"0.5": 131.94, "0.75": 153.57, "1": 169.8}, 2: {"0.5": 180.61, "0.75": 224.95, "1": 264.97} } },
+    { min: 401, max: 500, p: { 1: {"0.5": 139.51, "0.75": 161.14, "1": 179.53}, 2: {"0.5": 188.18, "0.75": 232.52, "1": 271.46}, 3: {"0.5": 234.69, "0.75": 301.74, "1": 370.95} } },
+    { min: 501, max: 600, p: { 1: {"0.5": 148.17, "0.75": 169.8, "1": 188.18}, 2: {"0.5": 196.83, "0.75": 241.17, "1": 280.11}, 3: {"0.5": 245.5, "0.75": 311.47, "1": 373.12}, 4: {"0.5": 294.17, "0.75": 382.85, "1": 480.19} } },
+    { min: 601, max: 700, p: { 1: {"0.5": 155.74, "0.75": 177.37, "1": 197.91}, 2: {"0.5": 204.4, "0.75": 248.75, "1": 288.76}, 3: {"0.5": 253.07, "0.75": 319.04, "1": 380.69}, 4: {"0.5": 301.74, "0.75": 390.42, "1": 485.59} } },
+    { min: 701, max: 800, p: { 1: {"0.5": 163.31, "0.75": 186.02, "1": 205.49}, 2: {"0.5": 211.97, "0.75": 256.32, "1": 297.41}, 3: {"0.5": 260.64, "0.75": 325.53, "1": 388.26}, 4: {"0.5": 309.31, "0.75": 397.99, "1": 491.0}, 5: {"0.5": 357.98, "0.75": 469.37, "1": 591.58} } },
+    { min: 801, max: 900, p: { 1: {"0.5": 175.2, "0.75": 196.83, "1": 218.46}, 2: {"0.5": 224.95, "0.75": 269.29, "1": 313.63}, 3: {"0.5": 275.78, "0.75": 342.84, "1": 408.81}, 4: {"0.5": 325.53, "0.75": 415.3, "1": 502.9}, 5: {"0.5": 376.36, "0.75": 487.76, "1": 609.97} } },
+    { min: 901, max: 1000, p: { 1: {"0.5": 186.02, "0.75": 208.73, "1": 230.36}, 2: {"0.5": 236.85, "0.75": 281.19, "1": 325.53}, 3: {"0.5": 287.68, "0.75": 354.73, "1": 419.62}, 4: {"0.5": 337.43, "0.75": 427.19, "1": 514.79}, 5: {"0.5": 388.26, "0.75": 499.65, "1": 616.46} } },
+    { min: 1001, max: 1100, p: { 1: {"0.5": 201.16, "0.75": 223.87, "1": 245.5}, 2: {"0.5": 251.99, "0.75": 296.33, "1": 340.67}, 3: {"0.5": 301.74, "0.75": 368.79, "1": 434.76}, 4: {"0.5": 352.57, "0.75": 442.33, "1": 529.93}, 5: {"0.5": 403.4, "0.75": 514.79, "1": 625.11} } },
+    { min: 1101, max: 1200, p: { 1: {"0.5": 205.49, "0.75": 228.2, "1": 249.83}, 2: {"0.5": 256.32, "0.75": 300.66, "1": 345.0}, 3: {"0.5": 307.15, "0.75": 373.12, "1": 439.09}, 4: {"0.5": 356.89, "0.75": 446.66, "1": 534.26}, 5: {"0.5": 407.73, "0.75": 519.12, "1": 629.43} } },
+    { min: 1201, max: 1300, p: { 1: {"0.5": 220.63, "0.75": 243.34, "1": 264.97}, 2: {"0.5": 270.38, "0.75": 315.8, "1": 359.06}, 3: {"0.5": 321.21, "0.75": 388.26, "1": 454.23}, 4: {"0.5": 372.04, "0.75": 461.8, "1": 549.4}, 5: {"0.5": 422.87, "0.75": 534.26, "1": 644.57} } },
+    { min: 1301, max: 1400, p: { 2: {"0.5": 275.78, "0.75": 320.12, "1": 364.47}, 3: {"0.5": 326.61, "0.75": 393.67, "1": 458.56}, 4: {"0.5": 376.36, "0.75": 466.13, "1": 553.73}, 5: {"0.5": 427.19, "0.75": 538.59, "1": 648.9} } },
+    { min: 1401, max: 1500, p: { 2: {"0.5": 280.11, "0.75": 324.45, "1": 368.79}, 3: {"0.5": 330.94, "0.75": 397.99, "1": 463.96}, 4: {"0.5": 380.69, "0.75": 470.45, "1": 558.05}, 5: {"0.5": 431.52, "0.75": 542.91, "1": 653.23} } },
+    { min: 1501, max: 2000, p: { 2: {"0.5": 321.21, "0.75": 365.55, "1": 383.93}, 3: {"0.5": 370.95, "0.75": 438.01, "1": 483.43}, 4: {"0.5": 421.79, "0.75": 511.55, "1": 573.2}, 5: {"0.5": 472.62, "0.75": 558.05, "1": 694.32} } },
+    { min: 2001, max: 3000, p: { 2: {"0.5": 380.69, "0.75": 425.03, "1": 469.37}, 3: {"0.5": 431.52, "0.75": 497.49, "1": 563.46}, 4: {"0.5": 481.27, "0.75": 571.03, "1": 628.35}, 5: {"0.5": 532.1, "0.75": 613.21, "1": 753.81} } },
+    { min: 3001, max: 4000, p: { 3: {"0.5": 491.0, "0.75": 558.05, "1": 593.74}, 4: {"0.5": 541.83, "0.75": 630.51, "1": 688.92}, 5: {"0.5": 591.58, "0.75": 673.77, "1": 813.29} } },
+    { min: 4001, max: 5000, p: { 4: {"0.5": 611.05, "0.75": 700.81, "1": 788.41}, 5: {"0.5": 661.88, "0.75": 773.27, "1": 883.59} } }
+];
+
+// ПЪЛНА МАТРИЦА ЗА ПРАТКИ ИЗЦЯЛО ОТ HALF ПАЛЕТИ (80х60 см, единично тегло <= 250 кг)
+// Тарифа: ВНОС (Германия -> склад ЮМЛ София)
+const importHalfTariff = [
+    { min: 1, max: 150, p: { 1: {"0.5": 96.04, "0.75": 116.8, "1": 140.16} } },
+    { min: 151, max: 200, p: { 1: {"0.5": 101.23, "0.75": 121.13, "1": 142.76} } },
+    { min: 201, max: 300, p: { 1: {"0.5": 114.21, "0.75": 134.11, "1": 155.74}, 2: {"0.5": 163.52, "0.75": 204.19, "1": 251.77} } },
+    { min: 301, max: 400, p: { 2: {"0.5": 170.44, "0.75": 211.11, "1": 253.5} } },
+    { min: 401, max: 500, p: { 2: {"0.5": 176.5, "0.75": 218.03, "1": 259.56}, 3: {"0.5": 224.09, "0.75": 288.11, "1": 357.33} } },
+    { min: 501, max: 600, p: { 3: {"0.5": 231.01, "0.75": 295.03, "1": 358.19}, 4: {"0.5": 279.46, "0.75": 363.38, "1": 459.42} } },
+    { min: 601, max: 700, p: { 3: {"0.5": 232.74, "0.75": 301.95, "1": 359.06}, 4: {"0.5": 286.38, "0.75": 369.44, "1": 463.75} } },
+    { min: 701, max: 800, p: { 3: {"0.5": 245.72, "0.75": 308.01, "1": 372.04}, 4: {"0.5": 293.3, "0.75": 376.36, "1": 468.07}, 5: {"0.5": 340.02, "0.75": 442.98, "1": 562.38} } },
+    { min: 801, max: 900, p: { 4: {"0.5": 307.15, "0.75": 391.07, "1": 482.78}, 5: {"0.5": 358.19, "0.75": 462.88, "1": 571.03} } },
+    { min: 901, max: 1000, p: { 4: {"0.5": 316.66, "0.75": 400.59, "1": 487.11}, 5: {"0.5": 366.84, "0.75": 472.4, "1": 575.36} } },
+    { min: 1001, max: 1100, p: { 5: {"0.5": 373.77, "0.75": 478.46, "1": 581.41} } },
+    { min: 1101, max: 1200, p: { 5: {"0.5": 380.69, "0.75": 485.38, "1": 582.28} } }
+];
+
+// Тарифа: ИЗНОС (склад ЮМЛ София -> Германия)
+const exportHalfTariff = [
+    { min: 1, max: 150, p: { 1: {"0.5": 78.73, "0.75": 96.9, "1": 115.07} } },
+    { min: 151, max: 200, p: { 1: {"0.5": 83.92, "0.75": 102.09, "1": 117.67} } },
+    { min: 201, max: 300, p: { 1: {"0.5": 96.9, "0.75": 114.21, "1": 125.45}, 2: {"0.5": 135.84, "0.75": 171.31, "1": 210.24} } },
+    { min: 301, max: 400, p: { 2: {"0.5": 144.49, "0.75": 179.96, "1": 211.97} } },
+    { min: 401, max: 500, p: { 2: {"0.5": 150.54, "0.75": 186.02, "1": 217.17}, 3: {"0.5": 187.75, "0.75": 241.39, "1": 296.76} } },
+    { min: 501, max: 600, p: { 3: {"0.5": 196.4, "0.75": 249.18, "1": 298.49}, 4: {"0.5": 235.33, "0.75": 306.28, "1": 384.15} } },
+    { min: 601, max: 700, p: { 3: {"0.5": 202.46, "0.75": 255.23, "1": 304.55}, 4: {"0.5": 241.39, "0.75": 312.34, "1": 388.47} } },
+    { min: 701, max: 800, p: { 3: {"0.5": 208.51, "0.75": 260.43, "1": 310.61}, 4: {"0.5": 247.45, "0.75": 318.39, "1": 392.8}, 5: {"0.5": 286.38, "0.75": 375.5, "1": 473.26} } },
+    { min: 801, max: 900, p: { 4: {"0.5": 260.43, "0.75": 332.24, "1": 402.32}, 5: {"0.5": 301.09, "0.75": 390.21, "1": 487.97} } },
+    { min: 901, max: 1000, p: { 4: {"0.5": 269.94, "0.75": 341.75, "1": 411.84}, 5: {"0.5": 310.61, "0.75": 399.72, "1": 493.16} } },
+    { min: 1001, max: 1100, p: { 5: {"0.5": 322.72, "0.75": 411.84, "1": 500.09} } },
+    { min: 1101, max: 1200, p: { 5: {"0.5": 326.18, "0.75": 415.3, "1": 503.55} } }
+];
+
+let palletCount = 0;
+
+// При няколко реда с различни размери на палети - взима корекцията (+ или -)
+// с по-голяма абсолютна стойност, за да отрази най-съществения ефект върху цената.
+function pickStrongerAdjustment(current, candidate) {
+    return Math.abs(candidate) > Math.abs(current) ? candidate : current;
+}
+
+function getTotalPalletUnits() {
+    const rows = document.getElementsByClassName('pallet-row');
+    let total = 0;
+    for (let row of rows) {
+        const countInput = row.querySelector('.pallet-count');
+        total += countInput ? (parseInt(countInput.value) || 0) : 1;
+    }
+    return total;
+}
+
+function addPalletRow() {
+    const container = document.getElementById('pallets-container');
+
+    if (getTotalPalletUnits() >= 5) {
+        alert('Максималният брой палети в пратката е 5.');
+        return;
+    }
+
+    palletCount++;
+    const rowId = `pallet-row-${palletCount}`;
+    
+    const rowHTML = `
+        <div class="pallet-row" id="${rowId}">
+            <div>
+                <label>Дължина (cm):</label>
+                <input type="number" class="pallet-length" value="120" min="10" max="250" oninput="calculatePrice()">
+            </div>
+            <div>
+                <label>Ширина (cm):</label>
+                <input type="number" class="pallet-width" value="80" min="10" max="240" oninput="calculatePrice()">
+            </div>
+            <div>
+                <label>Височина (cm):</label>
+                <input type="number" class="pallet-height-cm" value="120" min="10" max="240" oninput="calculatePrice()">
+            </div>
+            <div>
+                <label>Общо тегло (kg):</label>
+                <input type="number" class="pallet-weight" value="130" min="1" max="6250" oninput="calculatePrice()">
+            </div>
+            <div>
+                <label>Брой еднакви палети:</label>
+                <input type="number" class="pallet-count" value="1" min="1" max="5" oninput="calculatePrice()">
+            </div>
+            <button type="button" class="btn-remove" onclick="removePalletRow('${rowId}')">✕</button>
+        </div>
+    `;
+    
+    container.insertAdjacentHTML('beforeend', rowHTML);
+    calculatePrice();
+}
+
+function removePalletRow(rowId) {
+    const container = document.getElementById('pallets-container');
+    if (container.getElementsByClassName('pallet-row').length <= 1) {
+        alert('Пратката трябва да съдържа поне 1 палет.');
+        return;
+    }
+    document.getElementById(rowId).remove();
+    calculatePrice();
+}
+
+function calculatePrice() {
+    const rows = document.getElementsByClassName('pallet-row');
+    if (rows.length === 0) {
+        document.getElementById('totalPrice').innerText = `0 EUR`;
+        document.getElementById('priceDetails').innerText = `Няма добавени палети.`;
+        return;
+    }
+
+    const direction = document.getElementById('direction').value;
+    const isADR = document.getElementById('adr').checked;
+    const isPhoneNotice = document.getElementById('phoneNotice').checked;
+
+    let totalWeight = 0;
+    let maxPalletHeightType = 0.5;
+    let count80x60_under250 = 0;
+    let maxDimensionSurcharge = 0;
+    let numPalletsCount = 0;
+
+    for (let row of rows) {
+        const length = parseFloat(row.querySelector('.pallet-length').value) || 0;
+        const width = parseFloat(row.querySelector('.pallet-width').value) || 0;
+        const heightCm = parseFloat(row.querySelector('.pallet-height-cm').value) || 0;
+        const rowWeight = parseFloat(row.querySelector('.pallet-weight').value) || 0;
+        const rowCount = Math.max(1, parseInt(row.querySelector('.pallet-count').value) || 1);
+        const perPalletWeight = rowWeight / rowCount;
+
+        totalWeight += rowWeight;
+        numPalletsCount += rowCount;
+
+        // Определяне височинния тип на палета
+        let hType = 1.0;
+        if (heightCm <= 120) hType = 0.5;
+        else if (heightCm <= 160) hType = 0.75;
+        
+        if (hType > maxPalletHeightType) {
+            maxPalletHeightType = hType;
+        }
+
+        const dimMin = Math.min(length, width);
+        const dimMax = Math.max(length, width);
+
+        if (dimMin <= 60 && dimMax <= 80 && perPalletWeight <= 250) {
+            count80x60_under250 += rowCount;
+        }
+
+        // Надбавка/отстъпка заради ширина (по-малката страна) спрямо стандарт 80см
+        let widthAdjustment = 0;
+        if (dimMin >= 115) widthAdjustment = 0.20;
+        else if (dimMin >= 95) widthAdjustment = 0.10;
+        else if (dimMin >= 81) widthAdjustment = 0.05;
+        else if (dimMin >= 61 && dimMin <= 79) widthAdjustment = -0.05;
+
+        // Допълнителна надбавка заради дължина (по-голямата страна) над стандарт 120см
+        // Документирани случаи (100х120=+10%, 120х120=+20%) имат дължина точно 120см (без добавка тук).
+        // При дължина СТРОГО над 120см се добавя още +10% - потвърдено с реален пример (130/110 = 10%+10%=20%).
+        let lengthAdjustment = 0;
+        if (dimMax > 120) lengthAdjustment = 0.10;
+
+        const rowSizeAdjustment = widthAdjustment + lengthAdjustment;
+        maxDimensionSurcharge = pickStrongerAdjustment(maxDimensionSurcharge, rowSizeAdjustment);
+    }
+
+
+    if (numPalletsCount > 5) {
+        document.getElementById('totalPrice').innerText = `— EUR`;
+        document.getElementById('priceDetails').innerText = `Общият брой палети (${numPalletsCount}) надвишава максимума от 5. Моля намалете броя в редовете.`;
+        return;
+    }
+
+    const minCalculatedWeight = numPalletsCount * 150;
+    const finalWeight = Math.max(totalWeight, minCalculatedWeight);
+
+    const heightKey = maxPalletHeightType.toString();
+
+    // Ако ВСИЧКИ палети в пратката са half палети (80х60, ≤250 кг единично тегло),
+    // се ползва самостоятелната тарифа за half палети - тя вече е с различни (по-ниски) базови цени,
+    // а не отстъпка върху цената за европалети.
+    const allPalletsAreHalf = (count80x60_under250 === numPalletsCount);
+    const tariffData = allPalletsAreHalf
+        ? (direction === 'import' ? importHalfTariff : exportHalfTariff)
+        : (direction === 'import' ? importEuroTariff : exportEuroTariff);
+
+    let basePrice = 0;
+
+    // Търсене в съответния ред за брой палети и за бруто тегло
+    for (let row of tariffData) {
+        if (finalWeight >= row.min && finalWeight <= row.max) {
+            if (row.p[numPalletsCount] && row.p[numPalletsCount][heightKey]) {
+                basePrice = row.p[numPalletsCount][heightKey];
+                break;
+            }
+        }
+    }
+
+    // Ако не открие с точен обхват, намира най-близкия съответстващ ред за този брой палети
+    if (basePrice === 0) {
+        for (let row of tariffData) {
+            if (finalWeight <= row.max && row.p[numPalletsCount] && row.p[numPalletsCount][heightKey]) {
+                basePrice = row.p[numPalletsCount][heightKey];
+                break;
+            }
+        }
+    }
+
+    // Отстъпката за "смесена" пратка (някои, но не всички палети са half) -
+    // важи само при 2 или 3 палета общо, съгласно условията в тарифата.
+    let discount = 0;
+    if (!allPalletsAreHalf && (numPalletsCount === 2 || numPalletsCount === 3)) {
+        if (count80x60_under250 >= 2 && numPalletsCount === 3) discount = 0.10;
+        else if (count80x60_under250 >= 1) discount = 0.05;
+    }
+
+    let calculatedPrice = basePrice * (1 + maxDimensionSurcharge);
+    calculatedPrice = calculatedPrice * (1 - discount);
+
+    if (isADR) {
+        calculatedPrice += Math.max(calculatedPrice * 0.10, 20);
+    }
+
+    if (isPhoneNotice) {
+        calculatedPrice += 5;
+    }
+
+    const finalPriceRounded = Math.round(calculatedPrice);
+
+    document.getElementById('totalPrice').innerText = `${finalPriceRounded} EUR`;
+    
+    let detailsText = `Точна цена: ${calculatedPrice.toFixed(2)} EUR (закръглена: ${finalPriceRounded} EUR)`;
+    detailsText += ` | Общ брой палети: ${numPalletsCount} | Общо тегло: ${totalWeight} kg (Таксуваемо: ${finalWeight} kg)`;
+    detailsText += allPalletsAreHalf
+        ? ` | Тарифа: half палети (80х60, ≤250кг)`
+        : ` | Тарифа: европалети`;
+    if (maxDimensionSurcharge !== 0) {
+        const sign = maxDimensionSurcharge > 0 ? '+' : '';
+        detailsText += ` | Корекция за размер на палет: ${sign}${(maxDimensionSurcharge * 100).toFixed(0)}%`;
+    }
+    if (discount > 0) detailsText += ` | Отстъпка за HALF палет: ${discount * 100}%`;
+    if (isPhoneNotice) detailsText += ` | +5 EUR авизиране`;
+    
+    document.getElementById('priceDetails').innerText = detailsText;
+}
+
+window.onload = function() {
+    addPalletRow();
+};
+</script>
+
+</body>
+</html>
